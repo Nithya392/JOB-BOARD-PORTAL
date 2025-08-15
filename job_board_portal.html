@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Board Portal</title>
+    <link rel="stylesheet" href="job board portal.css">
+</head>
+<body>
+
+    <header>
+    <div class="logo">Job Board Portal</div>
+    <form class="search-form">
+        <input type="text" id="searchBox" class="search-input" placeholder="Search jobs..." onkeyup="searchJobs()">
+        <button type="submit" class="search-button">Search</button>
+    </form>
+    <div class="login-options">
+        <a href="#login" style="color: white;">Login</a> | <a href="#login" style="color: white;">Sign Up</a>
+    </div>
+   </header>
+
+<nav>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#jobs">Jobs</a></li>
+        <li><a href="#apply">Apply Jobs</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section id="jobs" class="job-listings">
+    <h2 style="text-align: center; text-decoration: underline;">Featured Jobs</h2>
+    <div class="job-grid">
+        <article class="job" onclick="applyJob('Software Developer')">
+            <h3>Software Developer</h3>
+            <span>Company: TechCorp | Location: Remote | Salary: $80K</span>
+            <p>Join our team of innovative developers building next-gen solutions.</p>
+            <button class="apply-button">Apply Now</button>
+        </article>
+
+        <article class="job" onclick="applyJob('Marketing Specialist')">
+            <h3>Marketing Specialist</h3>
+            <span>Company: MarketPro | Location: Banglore | Salary: $60K</span>
+            <p>Help us create marketing campaigns that make an impact.</p>
+            <button class="apply-button">Apply Now</button>
+        </article>
+    </div>
+
+    <div class="job-grid">
+        <article class="job" onclick="applyJob('UI/UX Designer')">
+            <h3>UI/UX Designer</h3>
+            <span>Company: TechCorp | Location: Remote | Salary: $90K</span>
+            <p>Join our team of innovative designers building next-gen solutions.</p>
+            <button class="apply-button">Apply Now</button>
+        </article>
+
+        <article class="job" onclick="applyJob('Full Stack Developer')">
+            <h3>Full Stack Developer</h3>
+            <span>Company: InnovativePro | Location: Mumbai | Salary: $70K</span>
+            <p>Building robust web applications using MERN stack.</p>
+            <button class="apply-button">Apply Now</button>
+        </article>
+    </div>
+
+</section>
+
+<div id="login"class="center-wrapper">
+    <div class="container">
+        <div class="tabs">
+            <button id="loginTab" class="tab-button active">Login</button>
+            <button id="signupTab" class="tab-button">Sign Up</button>
+        </div>
+
+        <form id="loginForm" class="login-form active">
+            <input type="text" name="username" class="login-input" placeholder="Username" required />
+            <input type="password" name="password" class="login-input" placeholder="Password" required />
+            <button type="submit" class="login-button">Login</button> 
+        </form>
+    </div>
+</div>
+
+    <section id="apply" class="job-application-form-wrapper">
+    <div class="job-application-box">
+    <h2>Apply for a Job</h2>
+    <form class="job-application-form">
+      <label for="name">Name:</label>
+      <input type="text" id="name" class="application-input" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" class="application-input" required>
+
+      <label for="phone">Phone:</label>
+      <input type="tel" id="phone" class="application-input" required>
+
+      <label for="cover">Cover Letter:</label>
+      <textarea id="cover" class="application-input" rows="4" required></textarea>
+
+      <label for="resume">Resume:</label>
+      <input type="file" id="resume" class="application-input">
+
+      <button type="submit" class="application-button">Submit Application</button>
+     </form>
+     </div>
+     </section>
+  
+     <section id="dashboard" class="saved-jobs">
+  <h2>Saved Jobs Dashboard</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Job Title</th>
+        <th>Company</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Software Developer</td>
+        <td>TechCorp</td>
+        <td>Applied</td>
+      </tr>
+      <tr>
+        <td>UI/UX Designer</td>
+        <td>Designify</td>
+        <td>Saved</td>
+      </tr>
+      <tr>
+        <td>Data Analyst</td>
+        <td>DataWiz</td>
+        <td>Applied</td>
+      </tr>
+      <tr>
+        <td>Cybersecurity Engineer</td>
+        <td>SecureNet</td>
+        <td>Interview Scheduled</td>
+      </tr>
+      <tr>
+        <td>Marketing Specialist</td>
+        <td>MarketPro</td>
+        <td>Saved</td>
+      </tr>
+    </tbody>
+  </table>
+  </section>
+
+   <section id="about" class="about-section">
+  <div class="about-container">
+    <h2>About Us</h2>
+    <p>
+      This platform serves as a bridge between job seekers and companies looking for talented professionals.
+    </p>
+
+    <ul>
+      <li> Real-time job search filtering</li>
+      <li> Easy-to-fill application forms</li>
+     <br> <li> Dashboard to view saved/applied jobs</li>
+      <li> Clean, responsive design using HTML, CSS, and JavaScript</li></br>
+    </ul>
+
+    <p>
+      Designed with simplicity and accessibility in mind, the portal ensures a smooth experience for every user.
+    </p>
+  </div>
+</section>
+
+
+        <footer id="contact">
+        <p>&copy; 2025 Job Board Portal. All Rights Reserved.</p>
+          <div class="contact-info">
+          <h3>Get in Touch</h3>
+          <p>Email: contact@example.com</p>
+          <p>Phone: +123 456 7890</p>
+          </div>
+    </footer>
+
+    <script>
+        function searchJobs() {
+            let input = document.getElementById("searchBox").value.toLowerCase();
+            let jobs = document.getElementsByClassName("job");
+
+            for (let i = 0; i < jobs.length; i++) {
+                let title = jobs[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+                jobs[i].style.display = title.includes(input) ? "block" : "none";
+            }
+        }
+
+        function applyJob(jobTitle) {
+            alert("You applied for: " + jobTitle);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            console.log("Job portal loaded successfully!");
+        });
+    </script>
+
+</body>
+</html>
+
